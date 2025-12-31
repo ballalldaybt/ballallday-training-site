@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Request a Session | Ballallday Training</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.png" />
+</head>
+
+<body>
+  <header class="header">
+    <h1>Request a Session</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="booking.html">Request Training Session</a>
+    </nav>
+  </header>
+
+  <main class="box">
+    <h2>Request Your Training Session</h2>
+
+    <form id="bookingForm">
+      <!-- PLAYER INFO -->
+      <label for="playerName">Player Name:</label><br>
+      <input type="text" id="playerName" name="playerName" required><br><br>
+
+      <label for="playerGrade">Player Grade / Age:</label><br>
+      <input type="text" id="playerGrade" name="playerGrade" required><br><br>
+
+      <label for="playerSchool">Player School:</label><br>
+      <input type="text" id="playerSchool" name="playerSchool" required><br><br>
+
+      <!-- GUARDIAN INFO -->
+      <label for="guardianName">Parent / Guardian Full Name:</label><br>
+      <input type="text" id="guardianName" name="guardianName" required><br><br>
+
+      <label for="contactInfo">Best Phone or Email to Contact:</label><br>
+      <input type="text" id="contactInfo" name="contactInfo" required><br><br>
+
+      <!-- TRAINING INFO -->
+      <label for="trainingDateSelect">Select Training Day:</label><br>
+      <select id="trainingDateSelect" name="trainingDateSelect" required>
+        <option value="">-- Select a Day --</option>
+        <option value="Next Available Tuesday">Next Available Tuesday</option>
+        <option value="Next Available Thursday">Next Available Thursday</option>
+      </select><br><br>
+
+      <label for="timeSlot">Time Slot Requesting:</label><br>
+      <select id="timeSlot" name="timeSlot" required>
+        <option value="5:30 PM – 6:30 PM">5:30 PM – 6:30 PM</option>
+        <option value="6:30 PM – 7:30 PM">6:30 PM – 7:30 PM</option>
+        <option value="7:30 PM – 8:30 PM">7:30 PM – 8:30 PM</option>
+      </select><br><br>
+
+      <button type="submit" class="btn">Submit Request</button>
+    </form>
+
+    <p id="thankYouMsg" style="display:none; color:#39FF14; margin-top:20px; font-weight:bold;">
+      ✅ Thank you! Your booking request has been submitted. TC Ballallday will be in touch shortly to confirm availability.
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Ballallday | Train with Purpose. #different #ballallday</p>
+  </footer>
+
+  <!-- EMAILJS -->
+  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+  <script>
+    emailjs.init("cvzikR68L2c3Vy7XS");
+
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      emailjs.sendForm('ballallday booking', 'template_4be047k', this)
+        .then(() => {
+          this.reset();
+          document.getElementById("thankYouMsg").style.display = "block";
+        })
+        .catch(error => {
+          alert("Something went wrong. Please try again.");
+          console.error("EmailJS error:", error);
+        });
+    });
+  </script>
+</body>
+</html>
